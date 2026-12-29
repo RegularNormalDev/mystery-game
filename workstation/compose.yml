@@ -33,17 +33,17 @@ services:
       - prototype-orca:/home/dev/orca
       - prototype-orca-state:/home/dev/.orca
 
-  mystery-game-js:
+  mystery-game-engine-js:
     <<: *sandbox
     build: { context: ., target: web }
     image: mystery-workstation:web
-    hostname: mystery-game-js
+    hostname: mystery-game-engine-js
     # Chromium needs more than Docker's default 64 MB.
     shm_size: 1gb
     ports:
-      - "127.0.0.1:${JS_SSH_PORT:-2222}:22"
+      - "127.0.0.1:${ENGINE_JS_SSH_PORT:-2222}:22"
     volumes:
-      - ../implementation/mystery-game-js:/workspace/mystery-game-js
+      - ../implementation/mystery-game-engine-js:/workspace/mystery-game-engine-js
       - *key
       - *gitconfig
       - js-ssh:/etc/ssh/host-keys
@@ -92,6 +92,7 @@ volumes:
   prototype-ssh:
   prototype-orca:
   prototype-orca-state:
+  # The engine's volumes keep the name they had before mystery-game-js was renamed.
   js-ssh:
   js-orca:
   js-orca-state:

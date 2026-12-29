@@ -5,7 +5,7 @@ One sandbox (a Docker container) per repository. An AI agent inside sees only th
 | Sandbox | Repository | SSH |
 |---|---|---|
 | `prototype` | `/workspace/prototype` | `dev@127.0.0.1`, port 2221 |
-| `mystery-game-js` | `/workspace/mystery-game-js` | `dev@127.0.0.1`, port 2222 |
+| `mystery-game-engine-js` | `/workspace/mystery-game-engine-js` | `dev@127.0.0.1`, port 2222 |
 | `mystery-game-client-demo-js` | `/workspace/mystery-game-client-demo-js` | `dev@127.0.0.1`, port 2223 |
 
 Run every `docker compose` command below in this folder.
@@ -27,8 +27,8 @@ Run every `docker compose` command below in this folder.
 5. Install the packages of the two implementations, each in its own sandbox:
 
    ```sh
-   cd /workspace/mystery-game-js && npm ci && npm ci --prefix engine   # port 2222
-   cd /workspace/mystery-game-client-demo-js && npm ci               # port 2223
+   cd /workspace/mystery-game-engine-js && npm ci         # port 2222
+   cd /workspace/mystery-game-client-demo-js && npm ci    # port 2223
    ```
 
 ### GitHub token

@@ -4,8 +4,8 @@ The one place to open the whole project. It holds no game code: it links the rep
 
 | Folder | What it is |
 |---|---|
-| [`prototype/`](https://github.com/RegularNormalDev/engine-game-vibe-pseudocoding) | The game as language-agnostic pseudocode. The source of truth for every rule. |
-| [`implementation/mystery-game-js/`](https://github.com/RegularNormalDev/mystery-game-js) | The engine in TypeScript: every rule of the prototype, and no user interface. |
+| [`prototype/`](https://github.com/RegularNormalDev/mystery-game-prototype) | The game as language-agnostic pseudocode. The source of truth for every rule. |
+| [`implementation/mystery-game-engine-js/`](https://github.com/RegularNormalDev/mystery-game-engine-js) | The engine in TypeScript: every rule of the prototype, and no user interface. |
 | [`implementation/mystery-game-client-demo-js/`](https://github.com/RegularNormalDev/mystery-game-client-demo-js) | A command line client and browser terminal: the demo of how to use the engine. |
 | [`workstation/`](workstation/README.md) | One Docker sandbox per repository, for AI agents that work over SSH. |
 
@@ -30,9 +30,9 @@ Do not clone with `--recurse-submodules`: git would not work inside the sandboxe
 Each repository works on `develop` and releases to `main`.
 
 1. The prototype publishes a delivery on its `develop`.
-2. `mystery-game-js` records that exact commit and implements it.
+2. `mystery-game-engine-js` records that exact commit and implements it.
 3. If a rule turns out to be missing, ambiguous or contradictory, the agent stops and opens an issue with the label `loophole` in the prototype. You decide, the prototype gets one more interaction, and the implementation moves to it.
-4. `mystery-game-client-demo-js` moves its engine link to the finished engine, and plays the delivery. If the engine has a problem, the agent opens an issue in `mystery-game-js`, and never works around it in the client.
+4. `mystery-game-client-demo-js` moves its engine link to the finished engine, and plays the delivery. If the engine has a problem, the agent opens an issue in `mystery-game-engine-js`, and never works around it in the client.
 5. When the client plays the delivery with success, everything is released to `main`, in this order: the recorded prototype commit, the engine, the client.
 
 So the prototype can already work on the next delivery while the engine finishes this one. The `CLAUDE.md` of each repository has the details.
@@ -53,8 +53,8 @@ Do not run `git submodule update` here: it takes each repository off its branch.
 The engine and the client grow at different speeds, and started in one repository. They are split one step at a time:
 
 1. **Done:** this repository links everything as it is.
-2. **Done:** the prototype has a `develop` branch, where a delivery is published for the engine to follow. `mystery-game-js` v0.0.4 is the last release with the engine and the client together.
+2. **Done:** the prototype has a `develop` branch, where a delivery is published for the engine to follow. `mystery-game-engine-js` v0.0.4 is the last release with the engine and the client together.
 3. **Done:** the client moved, with its history, to `mystery-game-client-demo-js`, which links the engine.
-4. `mystery-game-js` becomes `mystery-game-engine-js`, with the engine at its root, and the client gets its first release.
+4. **Done:** the repositories have their final names. `mystery-game-engine-js` has the engine at its root, and the client has its first release. A second release of the same delivery gets a number after it, such as `v0.0.4-2`.
 5. The client-demo gets a core that also runs in a browser.
 6. The apps start, one at a time: React web view, WebRTC, Tauri desktop, Capacitor mobile. They build on the released client-demo.
