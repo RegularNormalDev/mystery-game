@@ -31,6 +31,7 @@ services:
       - login-gh:/home/dev/.config/gh
       - login-agy:/home/dev/.gemini
       - prototype-orca:/home/dev/orca
+      - prototype-orca-state:/home/dev/.orca
 
   mystery-game-js:
     <<: *sandbox
@@ -50,6 +51,7 @@ services:
       - login-gh:/home/dev/.config/gh
       - login-agy:/home/dev/.gemini
       - js-orca:/home/dev/orca
+      - js-orca-state:/home/dev/.orca
 
   # Not a sandbox: `docker compose run --rm bootstrap` clones the repos, then ends.
   bootstrap:
@@ -70,5 +72,7 @@ volumes:
   login-agy:
   prototype-ssh:
   prototype-orca:
+  prototype-orca-state:
   js-ssh:
   js-orca:
+  js-orca-state:

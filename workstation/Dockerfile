@@ -20,9 +20,11 @@ RUN apt-get update && apt-get install -y --no-install-recommends \
 
 # The image's "node" user (1000:1000) becomes "dev".
 RUN usermod -l dev -d /home/dev -m node && groupmod -n dev node \
-    && install -d -o dev -g dev /workspace /home/dev/.claude /home/dev/.config \
+    && install -d -o dev -g dev /home/dev/.claude /home/dev/.config \
        /home/dev/.config/gh /home/dev/.gemini /home/dev/orca \
-    && install -d -o dev -g dev -m 700 /home/dev/.ssh \
+    && install -d -o dev -g dev -m 700 /home/dev/.ssh /home/dev/.orca \
+    # Root's, so an agent cannot put a worktree here, where a rebuild erases it.
+    && install -d /workspace \
     # Mounted folders can belong to another user ID, which git refuses.
     && git config --system --add safe.directory '*'
 

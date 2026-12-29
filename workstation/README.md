@@ -66,4 +66,7 @@ npm ci && npm ci --prefix engine && npm ci --prefix client
 - **The only open ports are SSH**, and they listen on this computer only.
 - **SSH says the host key changed?** Another container used that port before. Run `ssh-keygen -R "[127.0.0.1]:2222"` once, with the port in question.
 - **Update Claude Code:** change `CLAUDE_CODE_VERSION` in the `Dockerfile` and rebuild.
-- **`docker compose down -v` deletes the logins and the worktrees made by Orca.** Without `-v` they stay.
+- **What a rebuild keeps:** the repositories, the logins, Orca's worktrees (`~/orca`) and Orca's memory (`~/.orca`: its projects and terminal history). Anything else inside a sandbox is erased, and open terminals close.
+- **Make worktrees with Orca**, which puts them in `~/orca/workspaces`. `/workspace` itself is read-only for agents; only the repository inside it can change.
+- **Orca keeps reconnecting after a rebuild?** Disconnect the host in Orca and connect it again, so that Orca installs its server in the new container.
+- **`docker compose down -v` deletes the logins, the worktrees made by Orca and Orca's memory.** Without `-v` they stay.
