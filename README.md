@@ -24,6 +24,17 @@ docker compose up -d --build             # starts the sandboxes
 
 Do not clone with `--recurse-submodules`: git would not work inside the sandboxes. [workstation/README.md](workstation/README.md) says why, and how to log in.
 
+## How a delivery moves
+
+Each repository works on `develop` and releases to `main`.
+
+1. The prototype publishes a delivery on its `develop`.
+2. `mystery-game-js` records that exact commit and implements it, the engine first and then the client.
+3. If a rule turns out to be missing, ambiguous or contradictory, the agent stops and opens an issue with the label `loophole` in the prototype. You decide, the prototype gets one more interaction, and the implementation moves to it.
+4. When the client plays the delivery with success, the recorded prototype commit goes to `main`, and then the implementation does.
+
+So the prototype can already work on the next delivery while the engine finishes this one. The `CLAUDE.md` of each repository has the details.
+
 ## Record a new version
 
 `git status` shows a linked repository as changed when it is at another commit than the one recorded here. That is normal while you work. When its new commit is pushed and worth recording:
@@ -40,7 +51,7 @@ Do not run `git submodule update` here: it takes each repository off its branch.
 `mystery-game-js` holds an engine and a client that grow at different speeds. They are split one step at a time:
 
 1. **Done:** this repository links everything as it is.
-2. The prototype gets a `develop` branch, where a delivery is published for the engine to follow.
+2. **Done:** the prototype has a `develop` branch, where a delivery is published for the engine to follow. `mystery-game-js` v0.0.4 is the last release with the engine and the client together.
 3. The client moves to `mystery-game-client-demo`.
 4. What is left becomes `mystery-engine-game-js`, only the engine.
 5. The client-demo gets a core that also runs in a browser.
