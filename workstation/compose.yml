@@ -1,0 +1,74 @@
+# One sandbox per repo. Each sees only its own repo and has its own logins.
+name: mystery-workstation
+
+x-sandbox: &sandbox
+  init: true
+  restart: unless-stopped
+  security_opt:
+    - no-new-privileges:true
+  environment: &environment
+    ANTHROPIC_API_KEY: ${ANTHROPIC_API_KEY:-}
+    GEMINI_API_KEY: ${GEMINI_API_KEY:-}
+
+x-key: &key ${SSH_PUBLIC_KEY_FILE:?set it in workstation/.env}:/run/workstation/authorized_key.pub:ro
+x-gitconfig: &gitconfig ${GIT_CONFIG_FILE:?set it in workstation/.env}:/home/dev/.gitconfig:ro
+
+services:
+  prototype:
+    <<: *sandbox
+    build: { context: ., target: base }
+    image: mystery-workstation:base
+    hostname: prototype
+    ports:
+      - "127.0.0.1:${PROTOTYPE_SSH_PORT:-2221}:22"
+    volumes:
+      - ../prototype:/workspace/prototype
+      - *key
+      - *gitconfig
+      - prototype-ssh:/etc/ssh/host-keys
+      - prototype-claude:/home/dev/.claude
+      - prototype-gh:/home/dev/.config/gh
+      - prototype-agy:/home/dev/.gemini
+      - prototype-orca:/home/dev/orca
+
+  mystery-game-js:
+    <<: *sandbox
+    build: { context: ., target: web }
+    image: mystery-workstation:web
+    hostname: mystery-game-js
+    # Chromium needs more than Docker's default 64 MB.
+    shm_size: 1gb
+    ports:
+      - "127.0.0.1:${JS_SSH_PORT:-2222}:22"
+      - "127.0.0.1:${JS_WEB_PORT:-4173}:4173"
+    volumes:
+      - ../implementation/mystery-game-js:/workspace/mystery-game-js
+      - *key
+      - *gitconfig
+      - js-ssh:/etc/ssh/host-keys
+      - js-claude:/home/dev/.claude
+      - js-gh:/home/dev/.config/gh
+      - js-agy:/home/dev/.gemini
+      - js-orca:/home/dev/orca
+
+  # Not a sandbox: `docker compose run --rm bootstrap` clones the repos, then ends.
+  bootstrap:
+    profiles: [setup]
+    build: { context: ., target: base }
+    image: mystery-workstation:base
+    user: dev
+    entrypoint: [workstation-bootstrap]
+    volumes:
+      - ..:/repo
+
+volumes:
+  prototype-ssh:
+  prototype-claude:
+  prototype-gh:
+  prototype-agy:
+  prototype-orca:
+  js-ssh:
+  js-claude:
+  js-gh:
+  js-agy:
+  js-orca:

@@ -1,0 +1,5 @@
+.env
+
+# The Docker setups that workstation/ replaces. Kept on disk, not part of this repo.
+/engine-game-vibe-pseudocoding/
+/mystery-game-js/

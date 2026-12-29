@@ -1,0 +1,8 @@
+[submodule "prototype"]
+	path = prototype
+	url = https://github.com/RegularNormalDev/engine-game-vibe-pseudocoding.git
+	branch = delivery4
+[submodule "implementation/mystery-game-js"]
+	path = implementation/mystery-game-js
+	url = https://github.com/RegularNormalDev/mystery-game-js.git
+	branch = develop
