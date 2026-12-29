@@ -2,10 +2,10 @@
 
 One sandbox (a Docker container) per repository. An AI agent inside sees only that repository, and has its own logins.
 
-| Sandbox | Repository | SSH | Browser terminal |
-|---|---|---|---|
-| `prototype` | `/workspace/prototype` | `dev@127.0.0.1`, port 2221 | |
-| `mystery-game-js` | `/workspace/mystery-game-js` | `dev@127.0.0.1`, port 2222 | http://localhost:4173 |
+| Sandbox | Repository | SSH |
+|---|---|---|
+| `prototype` | `/workspace/prototype` | `dev@127.0.0.1`, port 2221 |
+| `mystery-game-js` | `/workspace/mystery-game-js` | `dev@127.0.0.1`, port 2222 |
 
 Run every `docker compose` command below in this folder.
 
@@ -39,6 +39,14 @@ Make one [fine-grained token](https://github.com/settings/personal-access-tokens
 
 In `gh auth login`, choose GitHub.com, HTTPS, and "Paste an authentication token".
 
+## Browser terminal of the client
+
+The client's web server accepts connections only from its own machine, here the sandbox. Forward its port over SSH, in Orca or like this, then open http://localhost:4173:
+
+```sh
+ssh -t -L 4173:127.0.0.1:4173 -p 2222 dev@127.0.0.1 "cd /workspace/mystery-game-js/client && npm run web"
+```
+
 ## Orca
 
 Add each sandbox as an SSH host: host `127.0.0.1`, its port, user `dev`, and your private key. Then open its folder in `/workspace`.
@@ -54,6 +62,7 @@ npm ci && npm ci --prefix engine && npm ci --prefix client
 
 - **Full clones, not submodule checkouts.** In a submodule checkout `.git` is a file that points to the parent repository. A sandbox does not mount the parent, so git would fail inside it.
 - **What an agent can reach:** its repository, its own logins, and the internet. Not your other repositories, and not the `.claude` folder of your computer.
-- **Ports** listen on this computer only.
+- **The only open ports are SSH**, and they listen on this computer only.
+- **SSH says the host key changed?** Another container used that port before. Run `ssh-keygen -R "[127.0.0.1]:2222"` once, with the port in question.
 - **Update Claude Code:** change `CLAUDE_CODE_VERSION` in the `Dockerfile` and rebuild.
 - **`docker compose down -v` deletes the logins and the worktrees made by Orca.** Without `-v` they stay.

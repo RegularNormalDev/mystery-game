@@ -9,6 +9,12 @@ cd /repo
 
 setting() { git config -f .gitmodules --get "submodule.$1.$2"; }
 
+# Windows has no executable flag, so git there would show those files as changed.
+ignore_file_modes() {
+  git -C "$1" config core.fileMode false
+  git -C "$1" submodule --quiet foreach --recursive 'git config core.fileMode false'
+}
+
 git submodule --quiet init
 git config -f .gitmodules --name-only --get-regexp '\.path$' |
   sed -E 's/^submodule\.(.*)\.path$/\1/' |
@@ -23,5 +29,8 @@ git config -f .gitmodules --name-only --get-regexp '\.path$' |
       echo "clone   $path"
       git clone --quiet --recurse-submodules --branch "$(setting "$name" branch)" \
         "$(setting "$name" url)" "$path" </dev/null
+      if [ "${HOST_OS:-}" = Windows_NT ]; then
+        ignore_file_modes "$path" </dev/null
+      fi
     fi
   done

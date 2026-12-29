@@ -42,10 +42,6 @@ ENV PATH="/home/dev/.local/bin:${PATH}" \
     CLAUDE_CONFIG_DIR=/home/dev/.claude \
     CLAUDE_CODE_USE_KEYRING=0
 
-COPY entrypoint.sh /usr/local/bin/workstation-entrypoint
-COPY bootstrap.sh /usr/local/bin/workstation-bootstrap
-RUN chmod 755 /usr/local/bin/workstation-*
-
 USER dev
 # Change the version and rebuild to update.
 ARG CLAUDE_CODE_VERSION=2.1.353
@@ -54,6 +50,7 @@ RUN curl -fsSL https://antigravity.google/cli/install.sh | bash
 
 # Only sshd runs as root. Logins always land as dev.
 USER root
+COPY --chmod=755 entrypoint.sh /usr/local/bin/workstation-entrypoint
 WORKDIR /workspace
 ENTRYPOINT ["workstation-entrypoint"]
 

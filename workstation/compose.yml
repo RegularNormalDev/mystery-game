@@ -40,7 +40,6 @@ services:
     shm_size: 1gb
     ports:
       - "127.0.0.1:${JS_SSH_PORT:-2222}:22"
-      - "127.0.0.1:${JS_WEB_PORT:-4173}:4173"
     volumes:
       - ../implementation/mystery-game-js:/workspace/mystery-game-js
       - *key
@@ -57,7 +56,10 @@ services:
     build: { context: ., target: base }
     image: mystery-workstation:base
     user: dev
-    entrypoint: [workstation-bootstrap]
+    entrypoint: [bash, /repo/workstation/bootstrap.sh]
+    environment:
+      # Windows sets OS=Windows_NT; other systems leave it empty.
+      HOST_OS: ${OS:-}
     volumes:
       - ..:/repo
 
