@@ -1,4 +1,5 @@
-# One sandbox per repo. Each sees only its own repo and has its own logins.
+# One sandbox per repo. Each sees only its own repo. They share the logins, so
+# you log in once, in any of them.
 name: mystery-workstation
 
 x-sandbox: &sandbox
@@ -26,9 +27,9 @@ services:
       - *key
       - *gitconfig
       - prototype-ssh:/etc/ssh/host-keys
-      - prototype-claude:/home/dev/.claude
-      - prototype-gh:/home/dev/.config/gh
-      - prototype-agy:/home/dev/.gemini
+      - login-claude:/home/dev/.claude
+      - login-gh:/home/dev/.config/gh
+      - login-agy:/home/dev/.gemini
       - prototype-orca:/home/dev/orca
 
   mystery-game-js:
@@ -45,9 +46,9 @@ services:
       - *key
       - *gitconfig
       - js-ssh:/etc/ssh/host-keys
-      - js-claude:/home/dev/.claude
-      - js-gh:/home/dev/.config/gh
-      - js-agy:/home/dev/.gemini
+      - login-claude:/home/dev/.claude
+      - login-gh:/home/dev/.config/gh
+      - login-agy:/home/dev/.gemini
       - js-orca:/home/dev/orca
 
   # Not a sandbox: `docker compose run --rm bootstrap` clones the repos, then ends.
@@ -64,13 +65,10 @@ services:
       - ..:/repo
 
 volumes:
+  login-claude:
+  login-gh:
+  login-agy:
   prototype-ssh:
-  prototype-claude:
-  prototype-gh:
-  prototype-agy:
   prototype-orca:
   js-ssh:
-  js-claude:
-  js-gh:
-  js-agy:
   js-orca:

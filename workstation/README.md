@@ -1,6 +1,6 @@
 # Workstation
 
-One sandbox (a Docker container) per repository. An AI agent inside sees only that repository, and has its own logins.
+One sandbox (a Docker container) per repository. An AI agent inside sees only that repository. The logins are shared, so you log in once.
 
 | Sandbox | Repository | SSH |
 |---|---|---|
@@ -14,12 +14,12 @@ Run every `docker compose` command below in this folder.
 1. Copy `.env.example` to `.env` and fill in the two paths.
 2. `docker compose run --rm bootstrap` clones the repositories. It skips those already there.
 3. `docker compose up -d --build` starts the sandboxes.
-4. Log in inside each one. The logins stay after a rebuild:
+4. Log in once, in any sandbox. The others use the same logins, also after a rebuild:
 
    ```sh
    ssh -p 2222 dev@127.0.0.1
    claude          # then /login
-   agy login       # the reviewer, only where you run npm run review
+   agy login       # the reviewer of npm run review
    gh auth login   # paste a token, see below
    ```
 
@@ -32,10 +32,10 @@ Run every `docker compose` command below in this folder.
 
 ### GitHub token
 
-Make one [fine-grained token](https://github.com/settings/personal-access-tokens/new) per sandbox, so an agent can change only its own repository:
+Make one [fine-grained token](https://github.com/settings/personal-access-tokens/new) for all sandboxes:
 
-- Repository access: only the repository of that sandbox.
-- Permissions: Contents and Pull requests, read and write. Add Workflows if the agent may change GitHub Actions.
+- Repository access: only the repositories of the game, never "All repositories". Add each new one when it exists.
+- Permissions: Contents and Pull requests, read and write. Add Workflows if an agent may change GitHub Actions.
 
 In `gh auth login`, choose GitHub.com, HTTPS, and "Paste an authentication token".
 
@@ -61,7 +61,8 @@ npm ci && npm ci --prefix engine && npm ci --prefix client
 ## Good to know
 
 - **Full clones, not submodule checkouts.** In a submodule checkout `.git` is a file that points to the parent repository. A sandbox does not mount the parent, so git would fail inside it.
-- **What an agent can reach:** its repository, its own logins, and the internet. Not your other repositories, and not the `.claude` folder of your computer.
+- **What an agent can reach:** the files of its repository, the shared logins, and the internet. Not your other repositories, and not the `.claude` folder of your computer.
+- **What sharing the logins costs:** the GitHub token works in every sandbox, so an agent can push to any repository the token covers. Claude's settings and history are shared too. Protect `main` and `develop` on GitHub to limit this.
 - **The only open ports are SSH**, and they listen on this computer only.
 - **SSH says the host key changed?** Another container used that port before. Run `ssh-keygen -R "[127.0.0.1]:2222"` once, with the port in question.
 - **Update Claude Code:** change `CLAUDE_CODE_VERSION` in the `Dockerfile` and rebuild.
