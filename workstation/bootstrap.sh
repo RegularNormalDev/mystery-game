@@ -9,10 +9,11 @@ cd /repo
 
 setting() { git config -f .gitmodules --get "submodule.$1.$2"; }
 
-# Windows has no executable flag, so git there would show those files as changed.
-ignore_file_modes() {
-  git -C "$1" config core.fileMode false
-  git -C "$1" submodule --quiet foreach --recursive 'git config core.fileMode false'
+# Windows has no executable flag, and its git may write CRLF line endings. The
+# sandboxes share these folders, and would show those files as changed.
+use_windows_settings() {
+  local settings='git config core.fileMode false && git config core.autocrlf input'
+  (cd "$1" && eval "$settings" && git submodule --quiet foreach --recursive "$settings")
 }
 
 git submodule --quiet init
@@ -30,7 +31,7 @@ git config -f .gitmodules --name-only --get-regexp '\.path$' |
       git clone --quiet --recurse-submodules --branch "$(setting "$name" branch)" \
         "$(setting "$name" url)" "$path" </dev/null
       if [ "${HOST_OS:-}" = Windows_NT ]; then
-        ignore_file_modes "$path" </dev/null
+        use_windows_settings "$path" </dev/null
       fi
     fi
   done

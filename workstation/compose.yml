@@ -53,6 +53,25 @@ services:
       - js-orca:/home/dev/orca
       - js-orca-state:/home/dev/.orca
 
+  mystery-game-client-demo-js:
+    <<: *sandbox
+    build: { context: ., target: web }
+    image: mystery-workstation:web
+    hostname: mystery-game-client-demo-js
+    shm_size: 1gb
+    ports:
+      - "127.0.0.1:${CLIENT_DEMO_JS_SSH_PORT:-2223}:22"
+    volumes:
+      - ../implementation/mystery-game-client-demo-js:/workspace/mystery-game-client-demo-js
+      - *key
+      - *gitconfig
+      - client-demo-js-ssh:/etc/ssh/host-keys
+      - login-claude:/home/dev/.claude
+      - login-gh:/home/dev/.config/gh
+      - login-agy:/home/dev/.gemini
+      - client-demo-js-orca:/home/dev/orca
+      - client-demo-js-orca-state:/home/dev/.orca
+
   # Not a sandbox: `docker compose run --rm bootstrap` clones the repos, then ends.
   bootstrap:
     profiles: [setup]
@@ -76,3 +95,6 @@ volumes:
   js-ssh:
   js-orca:
   js-orca-state:
+  client-demo-js-ssh:
+  client-demo-js-orca:
+  client-demo-js-orca-state:

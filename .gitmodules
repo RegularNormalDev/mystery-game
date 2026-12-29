@@ -6,3 +6,7 @@
 	path = implementation/mystery-game-js
 	url = https://github.com/RegularNormalDev/mystery-game-js.git
 	branch = develop
+[submodule "implementation/mystery-game-client-demo-js"]
+	path = implementation/mystery-game-client-demo-js
+	url = https://github.com/RegularNormalDev/mystery-game-client-demo-js.git
+	branch = develop
