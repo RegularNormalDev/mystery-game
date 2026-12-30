@@ -58,7 +58,7 @@ ENTRYPOINT ["workstation-entrypoint"]
 
 
 FROM base AS web
-# The same version as @playwright/test in the client, so the browser matches.
+# The same version as @playwright/test in the client and the apps, so the browser matches.
 ARG PLAYWRIGHT_VERSION=1.66.0
 RUN npx -y "playwright@${PLAYWRIGHT_VERSION}" install-deps chromium \
     && rm -rf /var/lib/apt/lists/* /root/.npm

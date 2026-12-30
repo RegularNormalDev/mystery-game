@@ -7,9 +7,10 @@ The one place to open the whole project. It holds no game code: it links the rep
 | [`prototype/`](https://github.com/RegularNormalDev/mystery-game-prototype) | The game as language-agnostic pseudocode. The source of truth for every rule. |
 | [`implementation/mystery-game-engine-js/`](https://github.com/RegularNormalDev/mystery-game-engine-js) | The engine in TypeScript: every rule of the prototype, and no user interface. |
 | [`implementation/mystery-game-client-demo-js/`](https://github.com/RegularNormalDev/mystery-game-client-demo-js) | A command line client and browser terminal, and the core that apps build on: the demo of how to use the engine. |
+| [`implementation/mystery-game-react-web-view/`](https://github.com/RegularNormalDev/mystery-game-react-web-view) | The first app, in beta: the game as React web views, on the released client-demo. |
 | [`workstation/`](workstation/README.md) | One Docker sandbox per repository, for AI agents that work over SSH. |
 
-The first three are git submodules: this repository records which commit of each one goes together.
+All but the last are git submodules: this repository records which commit of each one goes together.
 
 ## Start
 
@@ -57,4 +58,4 @@ The engine and the client grow at different speeds, and started in one repositor
 3. **Done:** the client moved, with its history, to `mystery-game-client-demo-js`, which links the engine.
 4. **Done:** the repositories have their final names. `mystery-game-engine-js` has the engine at its root, and the client has its first release. A second release of the same delivery gets a number after it, such as `v0.0.4-2`.
 5. **Done:** the client-demo has a core that plays a game without printing anything, in Node and in a browser. Its release `v0.0.4-2` has a [guide for apps](https://github.com/RegularNormalDev/mystery-game-client-demo-js/blob/v0.0.4-2/docs/core.md).
-6. The apps start, one at a time: React web view, WebRTC, Tauri desktop, Capacitor mobile. They build on the released client-demo.
+6. **Now:** the apps start, one at a time: React web view, WebRTC, Tauri desktop, Capacitor mobile. They build on the released client-demo. The React web view has its repository and its sandbox, and no app yet.

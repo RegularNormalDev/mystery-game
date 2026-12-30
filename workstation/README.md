@@ -7,6 +7,7 @@ One sandbox (a Docker container) per repository. An AI agent inside sees only th
 | `prototype` | `/workspace/prototype` | `dev@127.0.0.1`, port 2221 |
 | `mystery-game-engine-js` | `/workspace/mystery-game-engine-js` | `dev@127.0.0.1`, port 2222 |
 | `mystery-game-client-demo-js` | `/workspace/mystery-game-client-demo-js` | `dev@127.0.0.1`, port 2223 |
+| `mystery-game-react-web-view` | `/workspace/mystery-game-react-web-view` | `dev@127.0.0.1`, port 2224 |
 
 Run every `docker compose` command below in this folder.
 
@@ -58,7 +59,7 @@ Start every worktree from `develop`: Orca may propose `main`, the default branch
 
 - **Full clones, not submodule checkouts.** In a submodule checkout `.git` is a file that points to the parent repository. A sandbox does not mount the parent, so git would fail inside it.
 - **What an agent can reach:** the files of its repository, the shared logins, and the internet. Not your other repositories, and not the `.claude` folder of your computer.
-- **What sharing the logins costs:** the GitHub token works in every sandbox, so an agent can push to any repository the token covers. Claude's settings and history are shared too. In all three repositories GitHub accepts changes to `main` and `develop` only through a pull request. Protect them in every new repository too.
+- **What sharing the logins costs:** the GitHub token works in every sandbox, so an agent can push to any repository the token covers. Claude's settings and history are shared too. In every repository with a sandbox, GitHub accepts changes to `main` and `develop` only through a pull request. Protect them in every new repository too.
 - **The only open ports are SSH**, and they listen on this computer only.
 - **SSH says the host key changed?** Another container used that port before. Run `ssh-keygen -R "[127.0.0.1]:2222"` once, with the port in question.
 - **Update Claude Code:** change `CLAUDE_CODE_VERSION` in the `Dockerfile` and rebuild.

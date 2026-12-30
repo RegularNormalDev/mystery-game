@@ -72,6 +72,25 @@ services:
       - client-demo-js-orca:/home/dev/orca
       - client-demo-js-orca-state:/home/dev/.orca
 
+  mystery-game-react-web-view:
+    <<: *sandbox
+    build: { context: ., target: web }
+    image: mystery-workstation:web
+    hostname: mystery-game-react-web-view
+    shm_size: 1gb
+    ports:
+      - "127.0.0.1:${REACT_WEB_VIEW_SSH_PORT:-2224}:22"
+    volumes:
+      - ../implementation/mystery-game-react-web-view:/workspace/mystery-game-react-web-view
+      - *key
+      - *gitconfig
+      - react-web-view-ssh:/etc/ssh/host-keys
+      - login-claude:/home/dev/.claude
+      - login-gh:/home/dev/.config/gh
+      - login-agy:/home/dev/.gemini
+      - react-web-view-orca:/home/dev/orca
+      - react-web-view-orca-state:/home/dev/.orca
+
   # Not a sandbox: `docker compose run --rm bootstrap` clones the repos, then ends.
   bootstrap:
     profiles: [setup]
@@ -99,3 +118,6 @@ volumes:
   client-demo-js-ssh:
   client-demo-js-orca:
   client-demo-js-orca-state:
+  react-web-view-ssh:
+  react-web-view-orca:
+  react-web-view-orca-state:
