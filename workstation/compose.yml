@@ -91,6 +91,26 @@ services:
       - react-web-view-orca:/home/dev/orca
       - react-web-view-orca-state:/home/dev/.orca
 
+  mystery-game-design:
+    <<: *sandbox
+    # Chromium is here to look at the drawn screens.
+    build: { context: ., target: web }
+    image: mystery-workstation:web
+    hostname: mystery-game-design
+    shm_size: 1gb
+    ports:
+      - "127.0.0.1:${DESIGN_SSH_PORT:-2225}:22"
+    volumes:
+      - ../design:/workspace/mystery-game-design
+      - *key
+      - *gitconfig
+      - design-ssh:/etc/ssh/host-keys
+      - login-claude:/home/dev/.claude
+      - login-gh:/home/dev/.config/gh
+      - login-agy:/home/dev/.gemini
+      - design-orca:/home/dev/orca
+      - design-orca-state:/home/dev/.orca
+
   # Not a sandbox: `docker compose run --rm bootstrap` clones the repos, then ends.
   bootstrap:
     profiles: [setup]
@@ -121,3 +141,6 @@ volumes:
   react-web-view-ssh:
   react-web-view-orca:
   react-web-view-orca-state:
+  design-ssh:
+  design-orca:
+  design-orca-state:

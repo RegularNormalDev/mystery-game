@@ -14,3 +14,7 @@
 	path = implementation/mystery-game-react-web-view
 	url = https://github.com/RegularNormalDev/mystery-game-react-web-view.git
 	branch = develop
+[submodule "design"]
+	path = design
+	url = https://github.com/RegularNormalDev/mystery-game-design.git
+	branch = develop

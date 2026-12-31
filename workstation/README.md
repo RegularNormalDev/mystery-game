@@ -8,6 +8,7 @@ One sandbox (a Docker container) per repository. An AI agent inside sees only th
 | `mystery-game-engine-js` | `/workspace/mystery-game-engine-js` | `dev@127.0.0.1`, port 2222 |
 | `mystery-game-client-demo-js` | `/workspace/mystery-game-client-demo-js` | `dev@127.0.0.1`, port 2223 |
 | `mystery-game-react-web-view` | `/workspace/mystery-game-react-web-view` | `dev@127.0.0.1`, port 2224 |
+| `mystery-game-design` | `/workspace/mystery-game-design` | `dev@127.0.0.1`, port 2225 |
 
 Run every `docker compose` command below in this folder.
 
